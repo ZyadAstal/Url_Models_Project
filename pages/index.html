@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="utf-8">
+    <title>Home Page - Students</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; background: #f5f7fb; color: #333; }
+        .container { max-width: 900px; margin: 30px auto; padding: 10px; }
+        .card { background: #fff; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); padding: 18px; margin-bottom: 18px; display: flex; gap: 18px; align-items: center; }
+        .photo { width: 140px; height: 140px; border-radius: 8px; object-fit: cover; border: 1px solid #e6e9ef; }
+        .info { flex: 1; }
+        .info h2 { margin: 0 0 6px 0; }
+        .meta { color: #555; margin: 6px 0; }
+        .label { font-weight: bold; color: #222; }
+        .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+        .no-data { text-align:center; padding:40px; color:#777; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top">
+            <h1>Home Page</h1>
+            <div>عرض بيانات الطلاب</div>
+        </div>
+
+        {% if people %}
+            {% for p in people %}
+            <div class="card">
+                {% if p.photo %}
+                    <img class="photo" src="{{ p.photo.url }}" alt="{{ p.full_name }}">
+                {% else %}
+                    <img class="photo" src="https://via.placeholder.com/140x140?text=No+Photo" alt="No photo">
+                {% endif %}
+                <div class="info">
+                    <h2>{{ p.full_name }}</h2>
+                    <div class="meta"><span class="label">ID:</span> {{ p.university_id }} &nbsp; | &nbsp; <span class="label">Age:</span> {{ p.age }}</div>
+                    <div class="meta"><span class="label">Date of Birth:</span> {{ p.date_of_birth }}</div>
+                    <div class="meta"><span class="label">Address:</span> {{ p.address }}</div>
+                    <div class="meta"><span class="label">Salary:</span> {{ p.salary }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-data">لا توجد بيانات في الجدول بعد — الرجاء إضافة سجلات من صفحة الإدارة.</div>
+        {% endif %}
+    </div>
+</body>
+</html>

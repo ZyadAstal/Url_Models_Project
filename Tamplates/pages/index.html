@@ -5,55 +5,52 @@
     <title>Student Information</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            padding: 40px;
+            font-family: Arial;
+            background: #f2f2f2;
         }
         .card {
-            background: white;
-            padding: 25px;
             width: 500px;
-            margin: auto;
+            background: white;
+            padding: 20px;
+            margin: 80px auto;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 0 10px #ccc;
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 15px;
         }
         h2 {
             text-align: center;
-            margin-bottom: 15px;
         }
-        .info p {
-            font-size: 1.05rem;
-            margin: 8px 0;
-        }
-        span {
-            font-weight: 700;
+        p {
+            font-size: 16px;
         }
     </style>
 </head>
 <body>
+
+{% for p in people %}
 <div class="card">
     <h2>Student Information</h2>
-    <div class="info">
-        <p><span>Full Name:</span>
-            {{ first_name|capfirst|add:" " }}{{ last_name }}
-        </p>
 
-        <p><span>Student ID:</span>
-            {{ student_id|stringformat:"s" }}
-        </p>
+    {% if p.photo %}
+        <img src="{{ p.photo.url }}">
+    {% endif %}
 
-        <p><span>Address:</span>
-            {{ address|upper }}
-        </p>
-
-        <p><span>Email:</span>
-            {{ email|default:"No Email Provided" }}
-        </p>
-
-        <p><span>Date of Birth:</span>
-            {{ birth_date|timesince }} ago
-        </p>
-    </div>
+    <p><b>Full Name:</b> {{ p.full_name }}</p>
+    <p><b>Student ID:</b> {{ p.university_id }}</p>
+    <p><b>Age:</b> {{ p.age }}</p>
+    <p><b>Date of Birth:</b> {{ p.date_of_birth }}</p>
+    <p><b>Address:</b> {{ p.address }}</p>
+    <p><b>Salary:</b> {{ p.salary }}</p>
 </div>
+{% empty %}
+<p style="text-align:center;">No data found</p>
+{% endfor %}
+
 </body>
 </html>
